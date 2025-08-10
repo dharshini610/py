@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Maker's Café - Login</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>☕ Welcome to Maker's Café</h1>
+
+    <div class="role-select">
+      <label for="role">Login as:</label>
+      <select id="role">
+        <option value="admin">Admin</option>
+        <option value="merchant">Merchant</option>
+        <option value="customer">Customer</option>
+      </select>
+    </div>
+
+    <div class="login-form">
+      <input type="email" placeholder="📧 Email Address" />
+      <input type="password" placeholder="🔒 Password" />
+      <button onclick="showWallet()">🔓 Login</button>
+    </div>
+
+    <div class="success-msg" id="login-msg"></div>
+
+    <!-- Wallet Display -->
+    <div class="wallet" id="wallet-box">
+      <h3>👛 Your Wallet</h3>
+      <p>Balance: ₹120.00</p>
+      <button onclick="alert('Add money feature coming soon!')">➕ Add Money</button>
+    </div>
+  </div>
+
+  <script>
+    function showWallet() {
+      const role = document.getElementById("role").value;
+      const wallet = document.getElementById("wallet-box");
+      const msg = document.getElementById("login-msg");
+
+      msg.innerText = `✅ Logged in as ${role.toUpperCase()}!`;
+      msg.style.display = "block";
+
+      if (role === "customer") {
+        wallet.style.display = "block";
+        wallet.classList.add("fade-in");
+      } else {
+        wallet.style.display = "none";
+      }
+    }
+  </script>
+</body>
+</html>
